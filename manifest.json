@@ -1,11 +1,19 @@
 {
-  "manifest_version": 3,
-  "name": "Screen + Webcam Recorder",
-  "version": "1.0",
-  "description": "Record screen with a small round webcam overlay",
-  "permissions": ["tabs"],
-  "action": {
-    "default_popup": "popup.html"
-  }
+    "manifest_version": 3,
+    "name": "Recoder Pro",
+    "version": "1.0",
+    "description": "Record screen with webcam overlay",
+    "permissions": ["tabs", "scripting"],
+    "host_permissions": ["<all_urls>"],
+    "action": {
+      "default_popup": "popup.html",
+      "default_title": "Open Recorder"
+    },
+    "commands": {
+      "toggle-recording": {
+        "suggested_key": { "default": "Alt+S" },
+        "description": "Start or stop recording globally"
+      }
+    },
+    "background": { "service_worker": "background.js" }
 }
-
