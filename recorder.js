@@ -15,7 +15,7 @@ let globalMicStream;
 
 // UI State
 let camPosition = "bottom-right";
-let camPercent = 20;
+let camPercent = 5;
 
 // DOM Elements
 const startBtn = document.getElementById("start");
