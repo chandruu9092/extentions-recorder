@@ -8,68 +8,189 @@
 </head>
 
 <body>
-  <div class="container">
-    <h2>🎥 Recoder pro</h2>
-
-    <div class="webcam-toggle">
-      <input type="checkbox" id="includeWebcam" checked>
-      <label for="includeWebcam">Include Webcam</label>
+  <div class="dashboard-container">
+    <div class="header">
+      <h2>🎥 Recoder pro</h2>
+      <button id="themeToggle" class="theme-btn">☀️ Light Mode</button>
     </div>
 
-    <div id="webcamControls">
-      <div class="webcam-toggle" id="separateFilesToggle">
-        <input type="checkbox" id="recordSeparately">
-        <label for="recordSeparately">Record as separate files</label>
-      </div>
+    <div class="main-content">
+      <!-- LEFT COLUMN: PREVIEW & MAIN CONTROLS -->
+      <div class="left-col">
+        <div class="card preview-card">
+          <div class="screen-preview-container" id="previewContainer">
+            <video id="webcamPreview" autoplay muted></video>
+            <button id="pipBtn" class="pip-btn" title="Pop out Webcam">🖼️</button>
+            <div id="textOverlayPreview" class="text-overlay-preview" style="display: none;">Sample Text</div>
+          </div>
+          
+          <div class="visualizer-wrapper">
+             <canvas id="audioVisualizer"></canvas>
+          </div>
 
-      <div class="screen-preview-container">
-        <video id="webcamPreview" autoplay muted></video>
-      </div>
+          <div id="status">Ready to record!</div>
 
-      <div class="settings-grid">
-        <div class="setting-group">
-          <h4>📍 Webcam Position</h4>
-          <div class="pos-buttons">
-            <button class="pos" data-pos="top-left">↖</button>
-            <button class="pos" data-pos="top-right">↗</button>
-            <button class="pos" data-pos="bottom-left">↙</button>
-            <button class="pos" data-pos="bottom-right">↘</button>
+          <div class="controls">
+            <button id="start">▶ Start</button>
+            <button id="pause" disabled>⏸ Pause / Resume</button>
+            <button id="stop" disabled>⏹ Stop</button>
+          </div>
+
+          <div class="download-section">
+            <a id="downloadLink" class="downloadVideo" style="display: none;">⬇️ Download Video</a>
+            <div id="downloadContainer" style="display:none;">
+              <a id="downloadScreen">⬇️ Download Screen</a>
+              <a id="downloadWebcam">⬇️ Download Webcam</a>
+            </div>
           </div>
         </div>
-        <div class="setting-group">
-          <h4>🎚 Webcam Size</h4>
-          <div class="slider-container">
-            <input id="sizeSlider" type="range" min="1" max="50" value="5">
-            <span id="sizeValue">5%</span>
+
+        <div id="trimSection" class="card trim-section" style="display: none;">
+            <h4>✂️ Trim Recording</h4>
+            <video id="trimPreview" controls></video>
+            <div class="trim-controls">
+              <div class="setting-group">
+                <label>Start</label>
+                <input type="number" id="trimStart" value="0" min="0" step="0.1">
+              </div>
+              <div class="setting-group">
+                <label>End</label>
+                <input type="number" id="trimEnd" value="0" min="0" step="0.1">
+              </div>
+            </div>
+            <button id="trimBtn">✂️ Trim & Download</button>
+            <p id="trimStatus" class="hint"></p>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: SETTINGS -->
+      <div class="right-col">
+        <!-- Basic Configuration -->
+        <div class="card">
+          <h4>⚙️ Basic Settings</h4>
+          <div class="settings-grid">
+            <div class="setting-group">
+              <label>🎤 Microphone</label>
+              <select id="micSelect"></select>
+              <div class="ptt-toggle">
+                <input type="checkbox" id="pttMode">
+                <label for="pttMode">PTT (Hold 'V')</label>
+              </div>
+            </div>
+            <div class="setting-group">
+              <label>📺 Quality</label>
+              <select id="qualitySelect">
+                <option value="720">HD (720p)</option>
+                <option value="1080" selected>Full HD (1080p)</option>
+                <option value="1440">2K (1440p)</option>
+                <option value="2160">4K (2160p)</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="webcam-main-toggle">
+            <input type="checkbox" id="includeWebcam" checked>
+            <label for="includeWebcam">Include Webcam</label>
+          </div>
+        </div>
+
+        <!-- Webcam Customization -->
+        <div id="webcamControls" class="card">
+          <h4>🎥 Webcam Appearance</h4>
+          <div class="webcam-toggle" id="separateFilesToggle">
+            <input type="checkbox" id="recordSeparately">
+            <label for="recordSeparately">Record as separate files</label>
+          </div>
+          
+          <div class="settings-grid">
+            <div class="setting-group">
+              <label>📍 Position</label>
+              <div class="pos-buttons">
+                <button class="pos" data-pos="top-left">↖</button>
+                <button class="pos" data-pos="top-right">↗</button>
+                <button class="pos" data-pos="bottom-left">↙</button>
+                <button class="pos" data-pos="bottom-right">↘</button>
+              </div>
+            </div>
+            <div class="setting-group">
+              <label>💠 Shape</label>
+              <div class="shape-buttons">
+                <button class="shape-btn" data-shape="circle">⚪</button>
+                <button class="shape-btn" data-shape="square">⬜</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+            <div class="setting-group">
+              <label>🎨 Filter</label>
+              <select id="webcamFilter">
+                <option value="none">None</option>
+                <option value="grayscale(100%)">Grayscale</option>
+                <option value="sepia(100%)">Sepia</option>
+                <option value="brightness(150%)">Bright</option>
+                <option value="contrast(150%)">High Contrast</option>
+              </select>
+            </div>
+            <div class="setting-group">
+              <label>🎚 Size (<span id="sizeValue">5%</span>)</label>
+              <input id="sizeSlider" type="range" min="5" max="50" value="5">
+            </div>
+          </div>
+        </div>
+
+        <!-- Overlays & Interactions -->
+        <div class="card">
+          <h4>✨ Enhancements</h4>
+          
+          <div class="collapsible-section">
+            <div class="webcam-toggle">
+              <input type="checkbox" id="includeText">
+              <label for="includeText">Text Overlay</label>
+            </div>
+            <div id="textControls" style="display: none;">
+              <input type="text" id="overlayText" placeholder="Enter text...">
+              <div class="setting-group">
+                <label>Font Size (<span id="textSizeValue">24px</span>)</label>
+                <input id="textSize" type="range" min="12" max="48" value="24">
+              </div>
+            </div>
+          </div>
+
+          <div class="collapsible-section">
+            <div class="webcam-toggle">
+              <input type="checkbox" id="includeWatermark">
+              <label for="includeWatermark">Watermark</label>
+            </div>
+            <div id="watermarkControls" style="display: none;">
+              <input type="file" id="watermarkUpload" accept="image/*">
+              <div class="settings-grid">
+                <div class="setting-group">
+                  <label>Opacity</label>
+                  <input id="watermarkOpacity" type="range" min="0" max="100" value="50">
+                </div>
+                <div class="setting-group">
+                  <label>Size</label>
+                  <input id="watermarkSize" type="range" min="5" max="30" value="15">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="interaction-toggle">
+            <input type="checkbox" id="highlightClicks">
+            <label for="highlightClicks">Highlight Clicks</label>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="setting-group mic-selector">
-      <h4>🎤 Microphone</h4>
-      <select id="micSelect"></select>
+    <div id="countdownOverlay" style="display: none;">
+      <div id="countdownValue">3</div>
     </div>
-
-    <div id="status"></div>
-
-    <div class="controls">
-      <button id="start">▶ Start</button>
-      <button id="pause" disabled style="display: none;">⏸ Pause / Resume</button>
-      <button id="stop" disabled>⏹ Stop</button>
-    </div>
-
-    <a id="downloadLink" class="downloadVideo">⬇️ Download Video</a>
-
-    <div id="downloadContainer" style="display:none;">
-      <a id="downloadScreen">⬇️ Download Screen Video</a>
-      <a id="downloadWebcam">⬇️ Download Webcam Video</a>
-    </div>
-
   </div>
 
   <script src="recorder.js"></script>
 </body>
-
 
 </html>

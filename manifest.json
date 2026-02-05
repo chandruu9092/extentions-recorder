@@ -13,6 +13,10 @@
       "toggle-recording": {
         "suggested_key": { "default": "Alt+S" },
         "description": "Start or stop recording globally"
+      },
+      "toggle-pause": {
+        "suggested_key": { "default": "Alt+P" },
+        "description": "Pause or resume recording globally"
       }
     },
     "background": { "service_worker": "background.js" }
